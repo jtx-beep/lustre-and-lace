@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. The storefront theme (Light, Dark, Christmas, …) only changes the --c-*, --f-* and --r-*
+  custom properties set on <div data-store-theme>; every component reads these tokens, so one storefront
+  serves all seven looks. The admin has its own fixed palette (--a-*).
+*/
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-secondary: var(--c-secondary);
+  --color-on-secondary: var(--c-on-secondary);
+  --color-accent: var(--c-accent);
+  --color-line: var(--c-border);
+  --color-sale: var(--c-sale);
+  --color-hero: var(--c-hero);
+  --color-on-hero: var(--c-on-hero);
+
+  --color-ad-bg: #f6f4f1;
+  --color-ad-panel: #ffffff;
+  --color-ad-ink: #221c18;
+  --color-ad-muted: #6f655d;
+  --color-ad-line: #e6e0d9;
+  --color-ad-brand: #8a6a3b;
+  --color-ad-brand-soft: #f3ebdf;
+  --color-ad-side: #1f1915;
+  --color-ad-ok: #2f6b4a;
+  --color-ad-warn: #9a6512;
+  --color-ad-bad: #a33a2e;
+
+  --font-heading: var(--f-heading, var(--font-bodoni)), Georgia, serif;
+  --font-body: var(--f-body, var(--font-jost)), system-ui, sans-serif;
+  --font-admin: var(--font-jost), system-ui, sans-serif;
+
+  --radius-card: var(--r-card, 18px);
+  --radius-media: var(--r-media, 24px);
+  --radius-pill: var(--r-pill, 999px);
+}
+
+@theme {
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 400px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-store-theme] {
+  background: var(--c-bg);
+  color: var(--c-text);
+  /* Read the theme's --f-* here, on the element that sets them (a :root alias would resolve too early). */
+  font-family: var(--f-body, var(--font-jost)), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-heading {
+  font-family: var(--f-heading, var(--font-bodoni)), Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+[data-store-theme="black_friday"] .font-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-primary, #8a6a3b);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--c-primary, #b8925a) 35%, transparent);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    transition: background-color 180ms var(--ease-soft), color 180ms var(--ease-soft), border-color 180ms var(--ease-soft), transform 180ms var(--ease-soft);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--c-primary); color: var(--c-on-primary); }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--c-primary) 86%, var(--c-text)); }
+  .btn-dark { background: var(--c-text); color: var(--c-bg); }
+  .btn-dark:hover:not(:disabled) { background: color-mix(in oklab, var(--c-text) 85%, var(--c-primary)); }
+  .btn-outline { border: 1px solid color-mix(in oklab, var(--c-text) 30%, transparent); color: var(--c-text); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--c-text); }
+  .btn-ghost-hero { border: 1px solid color-mix(in oklab, var(--c-on-hero) 45%, transparent); color: var(--c-on-hero); }
+  .btn-ghost-hero:hover { border-color: var(--c-on-hero); background: color-mix(in oklab, var(--c-on-hero) 8%, transparent); }
+
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    border-radius: 12px;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
+    color: var(--c-text);
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+  }
+  .field::placeholder { color: color-mix(in oklab, var(--c-muted) 80%, transparent); }
+  .field:focus { outline: 2px solid var(--c-primary); outline-offset: 0; border-color: transparent; }
+  .field[aria-invalid="true"] { border-color: var(--c-sale); }
+  .label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.35rem; }
+
+  /* The arch: Lustre & Lace's signature frame, like a salon mirror. */
+  .arch { border-radius: 999px 999px var(--radius-media) var(--radius-media); }
+  [data-store-theme="black_friday"] .arch { border-radius: var(--radius-media); }
+
+  .container-x { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-x { padding-inline: 2rem; } }
+
+  .prose-policy h2 { font-family: var(--font-heading); font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+  .prose-policy p { margin: 0 0 1rem; color: color-mix(in oklab, var(--c-text) 85%, transparent); max-width: 68ch; }
+
+  /* Admin */
+  .ad-input {
+    width: 100%; min-height: 2.5rem; border-radius: 10px; border: 1px solid var(--color-ad-line); background: #fff;
+    padding: 0.5rem 0.75rem; font-size: 0.95rem; color: var(--color-ad-ink);
+  }
+  .ad-input:focus { outline: 2px solid var(--color-ad-brand); outline-offset: 0; border-color: transparent; }
+  .ad-label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--color-ad-muted); margin-bottom: 0.3rem; }
+  .ad-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.5rem 1rem;
+    border-radius: 10px; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background-color 150ms, border-color 150ms;
+    white-space: nowrap;
+  }
+  .ad-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ad-btn-primary { background: var(--color-ad-ink); color: #fff; }
+  .ad-btn-primary:hover:not(:disabled) { background: #3a302a; }
+  .ad-btn-brand { background: var(--color-ad-brand); color: #fff; }
+  .ad-btn-brand:hover:not(:disabled) { background: #74572e; }
+  .ad-btn-outline { border: 1px solid var(--color-ad-line); background: #fff; color: var(--color-ad-ink); }
+  .ad-btn-outline:hover:not(:disabled) { border-color: #c9beb2; }
+  .ad-btn-danger { border: 1px solid #e8c9c4; background: #fff; color: var(--color-ad-bad); }
+  .ad-btn-danger:hover:not(:disabled) { background: #fbf0ee; }
+  .ad-card { background: #fff; border: 1px solid var(--color-ad-line); border-radius: 14px; }
+  .ad-icon-btn {
+    display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 8px; border: 1px solid var(--color-ad-line); background: #fff;
+  }
+  .ad-icon-btn:hover:not(:disabled) { background: var(--color-ad-bg); }
+  .ad-icon-btn:disabled { opacity: 0.35; }
+}
+
+/* Theme decorations: quiet by design, never over content, hidden for reduced motion where animated. */
+.deco-layer { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+
+@keyframes ll-fall {
+  from { transform: translate3d(0, -10%, 0); }
+  to { transform: translate3d(0, 110%, 0); }
+}
+@keyframes ll-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise > * { animation: ll-rise 900ms var(--ease-soft) both; }
+.hero-rise > *:nth-child(2) { animation-delay: 90ms; }
+.hero-rise > *:nth-child(3) { animation-delay: 180ms; }
+.hero-rise > *:nth-child(4) { animation-delay: 270ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
