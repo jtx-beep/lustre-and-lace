@@ -1,7 +1,8 @@
 import type { ThemeKey } from "@/lib/types";
+import { ChristmasHero } from "./ChristmasHero";
 
 /**
- * Subtle seasonal details. "page" is a thin ribbon under the header; "hero" sits behind hero copy.
+ * Subtle seasonal details. "page" is a thin ribbon under the header; "hero" sits over the hero picture and behind its copy.
  * Decorations are aria-hidden, never block clicks and can be switched off per theme in the admin.
  */
 export function ThemeDecorations({ themeKey, placement }: { themeKey: ThemeKey; placement: "page" | "hero" }) {
@@ -15,33 +16,12 @@ export function ThemeDecorations({ themeKey, placement }: { themeKey: ThemeKey; 
     };
     const bg = ribbons[themeKey];
     if (!bg) return null;
-    return <div data-deco aria-hidden className="h-1.5 w-full" style={{ background: bg }} />;
+    return <div data-deco aria-hidden className="deco-ribbon h-1.5 w-full" style={{ background: bg }} />;
   }
 
   switch (themeKey) {
     case "christmas":
-      return (
-        <div data-deco aria-hidden className="deco-layer">
-          {Array.from({ length: 22 }).map((_, i) => (
-            <span
-              key={i}
-              className="absolute block rounded-full bg-white/70"
-              style={{
-                left: `${(i * 37) % 100}%`,
-                top: "-5%",
-                width: 3 + (i % 3) * 2,
-                height: 3 + (i % 3) * 2,
-                opacity: 0.25 + (i % 4) * 0.12,
-                animation: `ll-fall ${14 + (i % 6) * 3}s linear ${-(i * 1.7)}s infinite`,
-              }}
-            />
-          ))}
-          <svg className="absolute right-4 top-4 h-16 w-16 text-accent opacity-70 md:right-10 md:top-8 md:h-24 md:w-24" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.3">
-            <path d="M32 4v56M4 32h56M12 12l40 40M52 12 12 52" />
-            <circle cx="32" cy="32" r="6" />
-          </svg>
-        </div>
-      );
+      return <ChristmasHero />;
     case "eid":
       return (
         <div data-deco aria-hidden className="deco-layer">
@@ -62,10 +42,10 @@ export function ThemeDecorations({ themeKey, placement }: { themeKey: ThemeKey; 
       return (
         <div data-deco aria-hidden className="deco-layer">
           {[
-            ["8%", "14%", "#d9cbee", 46],
-            ["86%", "18%", "#f5e9b0", 38],
-            ["78%", "78%", "#f3c9d5", 54],
-            ["14%", "82%", "#cfe8d2", 34],
+            ["2%", "7%", "#d9cbee", 46],
+            ["95%", "9%", "#f5e9b0", 38],
+            ["91%", "62%", "#f3c9d5", 54],
+            ["1.5%", "88%", "#cfe8d2", 34],
           ].map(([l, t, c, s], i) => (
             <span key={i} className="absolute block opacity-70" style={{ left: l as string, top: t as string, width: s as number, height: (s as number) * 1.3, background: c as string, borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%" }} />
           ))}

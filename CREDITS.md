@@ -32,6 +32,10 @@
 | public/images/seasonal/black-friday-hero.jpg | K Studios (@kstudios) | https://unsplash.com/photos/CNhUb_FWPIU |
 | public/images/seasonal/black-friday-banner.jpg | K Studios (@kstudios) | https://unsplash.com/photos/UBGK8u7y_8k |
 
+## Christmas hero picture
+`public/images/seasonal/christmas-hair.jpg` was supplied by the store owner. Its source and licence haven't been
+confirmed, so check you have the right to use it before launching a real store.
+
 ## Product photography (DEMO ONLY)
 `public/images/products/*` are reference photos saved by the store owner from Pinterest/Instagram for this
 demo. They are **not licensed** for commercial use and some belong to other hair brands. Replace every

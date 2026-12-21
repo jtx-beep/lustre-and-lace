@@ -10,6 +10,7 @@ import { SectionHeader } from "@/components/store/SectionHeader";
 import { Countdown } from "@/components/store/Countdown";
 import { Stars } from "@/components/store/Stars";
 import { NewsletterForm } from "@/components/store/NewsletterForm";
+import { HeroPicture } from "@/components/store/HeroPicture";
 import { ThemeDecorations } from "@/components/store/ThemeDecorations";
 
 const WHY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = { gem: Gem, scissors: Scissors, truck: Truck, shield: ShieldCheck };
@@ -49,25 +50,21 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-hero text-on-hero">
+      {/* Hero: the picture fills the whole section */}
+      <section className="hero-full relative isolate flex overflow-hidden bg-hero text-on-hero">
+        <HeroPicture src={hero.imageUrl} />
         {theme.config.decorations && <ThemeDecorations themeKey={theme.key} placement="hero" />}
-        <div className="container-x relative grid items-center gap-10 pb-14 pt-10 sm:pt-14 md:grid-cols-12 md:gap-8 md:pb-20 md:pt-16 lg:pb-24">
-          <div className="hero-rise md:col-span-6 lg:col-span-6">
-            <p className="flex items-center gap-3 text-sm text-on-hero/80">
+        <div className="container-x relative flex items-end pb-20 pt-72 sm:pb-20 md:items-center md:py-24">
+          <div className="hero-rise w-full md:max-w-[52%] lg:max-w-[46%]">
+            <p className="flex items-center gap-3 text-sm text-on-hero/90">
               <span aria-hidden className="h-px w-8 bg-accent" />
               <span data-preview="hero.kicker">{hero.kicker}</span>
             </p>
-            <h1 data-preview="hero.title" className="mt-4 font-heading text-[2.6rem] leading-[1.04] xs:text-5xl sm:text-6xl lg:text-[4.6rem]">{hero.title}</h1>
-            <p data-preview="hero.subtitle" className="mt-5 max-w-md text-[1.05rem] text-on-hero/80">{hero.subtitle}</p>
+            <h1 data-preview="hero.title" className="mt-4 font-heading text-[2.6rem] leading-[1.04] xs:text-5xl sm:text-6xl md:text-[3.4rem] lg:text-[4.6rem]">{hero.title}</h1>
+            <p data-preview="hero.subtitle" className="mt-5 max-w-md text-[1.05rem] text-on-hero/90">{hero.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={hero.primaryCta.href} className="btn btn-primary">{hero.primaryCta.label}</Link>
               <Link href={hero.secondaryCta.href} className="btn btn-ghost-hero">{hero.secondaryCta.label}</Link>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-[22rem] md:col-span-5 md:col-start-8 md:max-w-none">
-            <div className="arch relative aspect-[4/5] overflow-hidden bg-white/5 ring-1 ring-accent/40 ring-offset-8 ring-offset-hero">
-              <Image data-preview-img="hero.image" src={hero.imageUrl} alt="" fill priority sizes="(min-width: 768px) 40vw, 88vw" quality={80} className="object-cover" />
             </div>
           </div>
         </div>

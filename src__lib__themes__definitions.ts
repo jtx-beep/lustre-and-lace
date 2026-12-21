@@ -198,7 +198,7 @@ export const DEFAULT_THEMES: Record<ThemeKey, ThemeConfig> = {
     decorations: true,
     hero: {
       enabled: true,
-      imageUrl: "/images/seasonal/christmas-hero.jpg",
+      imageUrl: "/images/seasonal/christmas-hair.jpg",
       kicker: "The Christmas edit",
       title: "Holiday hair, ready before the 24th",
       subtitle: "Gift-ready units, festive colour and Lagos delivery that beats the rush. Order by 20 December.",

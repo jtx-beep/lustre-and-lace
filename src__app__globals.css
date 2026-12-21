@@ -174,10 +174,39 @@ body {
 /* Theme decorations: quiet by design, never over content, hidden for reduced motion where animated. */
 .deco-layer { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
 
+/* Each falling piece is a full-height column, so 100% here is the height of the hero. --rest is where it sits when motion is off. */
+.fall { position: absolute; top: 0; height: 100%; transform: translate3d(0, var(--rest), 0); animation: ll-fall linear infinite; }
+.fall > * { display: block; animation: ll-sway 6s ease-in-out infinite alternate; }
 @keyframes ll-fall {
-  from { transform: translate3d(0, -10%, 0); }
-  to { transform: translate3d(0, 110%, 0); }
+  from { transform: translate3d(0, -8%, 0); }
+  to { transform: translate3d(0, 104%, 0); }
 }
+@keyframes ll-sway {
+  from { transform: translateX(-10px) rotate(-14deg); }
+  to { transform: translateX(10px) rotate(14deg); }
+}
+
+/* Full-picture hero. Shading uses the theme's hero colour, so hero text keeps the contrast checked in the theme editor. */
+.hero-full { min-height: min(44rem, 88svh); }
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo img { object-position: 50% 8%; }
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--c-hero) 14%, color-mix(in srgb, var(--c-hero) 86%, transparent) 44%, color-mix(in srgb, var(--c-hero) 62%, transparent) 56%, transparent 78%);
+}
+/* On phones a wide picture fills the top part, so its subject stays clear of the words. */
+.hero-wide .hero-photo { bottom: 36%; }
+.hero-wide .hero-photo img { object-position: 71% 0; }
+.hero-wide .hero-shade { background: linear-gradient(to top, var(--c-hero) 37%, color-mix(in srgb, var(--c-hero) 78%, transparent) 51%, transparent 70%); }
+@media (min-width: 768px) {
+  .hero-full { min-height: min(50rem, 86svh); }
+  .hero-photo { left: 32%; mask-image: linear-gradient(to right, transparent, #000 34%); }
+  .hero-shade { background: linear-gradient(to right, color-mix(in srgb, var(--c-hero) 78%, transparent) 20%, color-mix(in srgb, var(--c-hero) 70%, transparent) 46%, transparent 74%); }
+  .hero-wide .hero-photo { left: 0; bottom: 0; mask-image: none; }
+  .hero-wide .hero-shade { background: linear-gradient(to right, color-mix(in srgb, var(--c-hero) 74%, transparent) 10%, color-mix(in srgb, var(--c-hero) 60%, transparent) 42%, transparent 72%); }
+}
+
 @keyframes ll-rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
